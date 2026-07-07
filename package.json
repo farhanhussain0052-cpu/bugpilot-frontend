@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { AuthProvider } from "@/lib/auth-context";
+import { Navbar } from "@/components/Navbar";
+import { VerifyBanner } from "@/components/VerifyBanner";
+
+export const metadata: Metadata = {
+  title: "BugPilot — AI debugging copilot",
+  description: "Paste an error, get the root cause, the fix, and how to prevent it.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-canvas">
+        <AuthProvider>
+          <Navbar />
+          <VerifyBanner />
+          <main className="flex-1">{children}</main>
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}
